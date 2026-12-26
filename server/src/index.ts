@@ -214,10 +214,16 @@ app.post('/api/meetings/analyze', async (req, res) => {
       });
     }
 
-    console.error(
-      'Meeting analysis failed:',
-      error instanceof Error ? error.message : 'Unknown error',
-    );
+    console.error("Meeting analysis failed:", error);
+
+    if (error instanceof Error) {
+      console.error("Error details:", {
+        name: error.name,
+        message: error.message,
+        cause: error.cause,
+        stack: error.stack,
+      });
+    }
 
     return res.status(502).json({
       error: {
