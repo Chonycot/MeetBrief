@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
 import './App.css';
+
 
 type Task = {
   id: string;
@@ -14,6 +14,9 @@ type AnalysisResult = {
   tasks: Task[];
 };
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+
 function App() {
   const [transcript, setTranscript] = useState('');
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -26,7 +29,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:3000/api/meetings/analyze', {
+      const response = await fetch(`${API_URL}/api/meetings/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

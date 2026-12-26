@@ -5,7 +5,7 @@ import cors from 'cors';
 import { z } from 'zod';
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 const API_URL = 'https://foundation-models.api.cloud.ru/v1/chat/completions';
 const MODEL = 'GigaChat/GigaChat-4-708B-A41';
@@ -13,8 +13,13 @@ const MODEL = 'GigaChat/GigaChat-4-708B-A41';
 // Middleware
 app.use(express.json({ limit: '200kb' }));
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.CLIENT_URL,
+].filter((origin): origin is string => Boolean(origin));
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: allowedOrigins,
 }));
 
 // Request validation
